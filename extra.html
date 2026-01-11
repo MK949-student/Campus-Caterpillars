@@ -1,0 +1,718 @@
+<div class="main-content">
+            <!-- Left Panel: Controls -->
+            <div class="panel">
+                <div id="filter-tab" class="tab-content active">
+                    <h2>Recipe Filter Controls</h2>
+                    
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty Level:</label>
+                        <select id="difficulty" onchange="recipeFilter.changeDifficulty(this.value)">
+                            <option value="easy">Easy</option>
+                            <option value="mild">Mild</option>
+                            <option value="challenging">Challenging</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ingredient-input">Add Ingredient:</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="ingredient-input" placeholder="e.g., apples, flour, eggs">
+                            <button class="btn" onclick="addIngredient()">Add</button>
+                        </div>
+                    </div>
+                    
+                    <h3>Current Ingredients</h3>
+                    <div class="list-container" id="ingredients-list">
+                        <!-- Ingredients will be added here -->
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="diet-input">Add Dietary Restriction:</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="diet-input" placeholder="e.g., vegetarian, gluten-free">
+                            <button class="btn" onclick="addDiet()">Add</button>
+                        </div>
+                    </div>
+                    
+                    <h3>Current Dietary Restrictions</h3>
+                    <div class="list-container" id="diet-list">
+                        <!-- Dietary restrictions will be added here -->
+                    </div>
+                    
+                
+                <div id="find-tab" class="tab-content">
+                    <h2>Find Recipes</h2>
+                    <div class="form-group">
+                        <label for="find-difficulty">Select Difficulty:</label>
+                        <select id="find-difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="mild">Mild</option>
+                            <option value="challenging">Challenging</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="find-diet">Select Dietary Restriction:</label>
+                        <select id="find-diet">
+                            <option value="none">None</option>
+                            <option value="halal">Halal</option>
+                            <option value="kosher">Kosher</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="pescatarian">Pescatarian</option>
+                            <option value="gluten free">Gluten Free</option>
+                            <option value="lactose intolerant">Lactose Intolerant</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="findRecipes()" style="width: 100%; margin-top: 20px;">
+                        ðŸ” Find Matching Recipes
+                    </button>
+                    
+                    <div id="find-results" style="margin-top: 20px;">
+                        <!-- Results will appear here -->
+                    </div>
+                </div>
+                
+                <div id="recipes-tab" class="tab-content">
+                    <h2>All Available Recipes</h2>
+                    <div id="recipes-list">
+                        <!-- Recipes will be loaded here -->
+                    </div>
+                </div>
+                
+                <div id="add-tab" class="tab-content">
+                    <h2>Add New Recipe</h2>
+                    <div class="form-group">
+                        <label for="recipe-name">Recipe Name:</label>
+                        <input type="text" id="recipe-name" placeholder="Enter recipe name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipe-difficulty">Difficulty:</label>
+                        <select id="recipe-difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="mild">Mild</option>
+                            <option value="challenging">Challenging</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Dietary Restrictions (select all that apply):</label>
+                        <div id="restrictions-checkboxes">
+                            <!-- Checkboxes will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="addRecipe()" style="width: 100%;">
+                        âž• Add Recipe
+                    </button>
+                </div>
+                
+                <div id="auth-tab" class="tab-content">
+                    <h2>Authentication System</h2>
+                    <div class="user-info">
+                        <h3>Current User: <span id="current-user">Guest</span></h3>
+                        <p id="login-status">You are not logged in</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" placeholder="Enter username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" placeholder="Enter password">
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button class="btn" onclick="signUp()">Sign Up</button>
+                        <button class="btn btn-success" onclick="authenticate()">Log In</button>
+                        <button class="btn btn-danger" onclick="logout()">Log Out</button>
+                    </div>
+                    
+                    <div id="password-rules" class="alert alert-info" style="margin-top: 20px;">
+                        <strong>Password Requirements:</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>At least 6 characters long</li>
+                            <li>At least one uppercase letter</li>
+                            <li>At least one lowercase letter</li>
+                            <li>At least one number (0-9)</li>
+                            <li>At least one symbol (!@#$%^&*()_[])</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="code-tab" class="tab-content">
+                    <h2>Python Code</h2>
+                    <p>The original Python code has been translated to JavaScript for this web application.</p>
+                    
+                    <h3>FindRecipeFilter Class:</h3>
+                    <div class="code-block">
+class FindRecipeFilter {
+    constructor(difficulty, ingredients, diet) {
+        this.difficulty = difficulty;
+        this.ingredients = [...ingredients];
+        this.diet = [...diet];
+    }
+    
+    changeDifficulty(newDifficulty) {
+        this.difficulty = newDifficulty;
+    }
+    
+    addIngredient(ingredient) {
+        this.ingredients.push(ingredient);
+    }
+    
+    // ... and other methods
+}
+                    </div>
+                    
+                    <h3>Available Functions:</h3>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>sign_up() - User registration</li>
+                        <li>authenticate() - User login</li>
+                        <li>find_recipe() - Filter recipes</li>
+                        <li>open_recipes() - Load recipes</li>
+                        <li>add_recipe() - Add new recipe</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Right Panel: Output -->
+            <div class="panel">
+                <h2>System Output</h2>
+                <div class="output-area" id="output">
+Welcome to Recipe Finder System!
+Initializing with FindRecipeFilter("easy", ["apples"], ["none"])
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h3>System Log</h3>
+                    <div class="output-area" id="log" style="min-height: 100px; max-height: 200px; font-size: 0.9em;">
+System initialized successfully.
+Ready to process commands.
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-secondary" onclick="clearLog()">Clear Log</button>
+                    <button class="btn" onclick="runDemo()">Run Demo</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer style="padding: 20px; text-align: center; background-color: #f8f9fa; border-top: 1px solid #e0e0e0;">
+            <p>Recipe Finder System | Python to HTML/JavaScript Conversion</p>
+        </footer>
+    </div>
+
+    <script>
+        // Global variables
+        const dietary_restrictions = ["halal", "kosher", "vegetarian", "vegan", "pescatarian", "gluten free", "lactose intolerant"];
+        
+        // Mock database for users (in real app, this would be server-side)
+        let usersDatabase = [
+            { username: "admin", password: "$2b$10$examplehash1234567890123456" } // bcrypt hash for "Admin123!"
+        ];
+        
+        // Mock recipe database
+        let recipesDatabase = [
+            { name: "Apple Pie", difficulty: "easy", restrictions: ["none"] },
+            { name: "Grilled Salmon", difficulty: "mild", restrictions: ["pescatarian", "gluten free"] },
+            { name: "Vegetable Stir Fry", difficulty: "easy", restrictions: ["vegetarian", "vegan"] },
+            { name: "Beef Stew", difficulty: "challenging", restrictions: ["none"] },
+            { name: "Quinoa Salad", difficulty: "easy", restrictions: ["vegetarian", "vegan", "gluten free"] }
+        ];
+        
+        // JavaScript implementation of FindRecipeFilter class
+        class FindRecipeFilter {
+            constructor(difficulty, ingredients, diet) {
+                this.difficulty = difficulty;
+                this.ingredients = [...ingredients];
+                this.diet = [...diet];
+                this.log(`FindRecipeFilter initialized: difficulty="${difficulty}", ingredients=${JSON.stringify(ingredients)}, diet=${JSON.stringify(diet)}`);
+            }
+            
+            changeDifficulty(newDifficulty) {
+                this.log(`Changing difficulty from "${this.difficulty}" to "${newDifficulty}"`);
+                this.difficulty = newDifficulty;
+                this.updateDisplay();
+            }
+            
+            addIngredient(ingredient) {
+                if (ingredient && !this.ingredients.includes(ingredient)) {
+                    this.ingredients.push(ingredient);
+                    this.log(`Added ingredient: "${ingredient}"`);
+                    this.updateDisplay();
+                    return true;
+                }
+                return false;
+            }
+            
+            removeIngredient(ingredient) {
+                const index = this.ingredients.indexOf(ingredient);
+                if (index > -1) {
+                    this.ingredients.splice(index, 1);
+                    this.log(`Removed ingredient: "${ingredient}"`);
+                    this.updateDisplay();
+                    return true;
+                }
+                return false;
+            }
+            
+            addDiet(restriction) {
+                if (restriction && !this.diet.includes(restriction)) {
+                    this.diet.push(restriction);
+                    
+                    // Remove "none" if present
+                    const noneIndex = this.diet.indexOf("none");
+                    if (noneIndex > -1) {
+                        this.diet.splice(noneIndex, 1);
+                        this.log(`Removed "none" from dietary restrictions`);
+                    }
+                    
+                    this.log(`Added dietary restriction: "${restriction}"`);
+                    this.updateDisplay();
+                    return true;
+                }
+                return false;
+            }
+            
+            removeDiet(restriction) {
+                const index = this.diet.indexOf(restriction);
+                if (index > -1) {
+                    this.diet.splice(index, 1);
+                    
+                    // Add "none" if empty
+                    if (this.diet.length === 0) {
+                        this.diet.push("none");
+                        this.log(`Added "none" to dietary restrictions (list was empty)`);
+                    }
+                    
+                    this.log(`Removed dietary restriction: "${restriction}"`);
+                    this.updateDisplay();
+                    return true;
+                }
+                return false;
+            }
+            
+            printFilters() {
+                this.log("print_filters() called");
+                this.output(this.toString());
+            }
+            
+            returnVariables() {
+                this.log("return_variables() called - returning difficulty and diet");
+                const result = {
+                    difficulty: this.difficulty,
+                    diet: this.diet
+                };
+                this.output(`Returned variables:\nDifficulty: ${result.difficulty}\nDiet: ${result.diet.join(', ')}`);
+                return result;
+            }
+            
+            toString() {
+                let difficulty = `Difficulty: ${this.difficulty}`;
+                let ingredients = "Current ingredients: ";
+                
+                if (this.ingredients.length > 0) {
+                    for (let i = 0; i < this.ingredients.length - 1; i++) {
+                        ingredients += this.ingredients[i] + ", ";
+                    }
+                    ingredients += this.ingredients[this.ingredients.length - 1];
+                } else {
+                    ingredients += "None";
+                }
+                
+                let diet = "Dietary restrictions: ";
+                if (this.diet.length > 1) {
+                    for (let i = 0; i < this.diet.length - 1; i++) {
+                        diet += this.diet[i] + ", ";
+                    }
+                    diet += this.diet[this.diet.length - 1];
+                } else if (this.diet.length === 1) {
+                    diet += this.diet[0];
+                } else {
+                    diet += "None";
+                }
+                
+                return difficulty + "\n" + ingredients + "\n" + diet;
+            }
+            
+            updateDisplay() {
+                document.getElementById('difficulty').value = this.difficulty;
+                updateIngredientList();
+                updateDietList();
+                this.output(this.toString());
+            }
+            
+            log(message) {
+                const logDiv = document.getElementById('log');
+                const timestamp = new Date().toLocaleTimeString();
+                logDiv.innerHTML += `\n[${timestamp}] ${message}`;
+                logDiv.scrollTop = logDiv.scrollHeight;
+            }
+            
+            output(message) {
+                document.getElementById('output').textContent = message;
+            }
+        }
+        
+        // Create instance with initial values (matching Python code)
+        let recipeFilter = new FindRecipeFilter("easy", ["apples"], ["none"]);
+        
+        // Authentication functions
+        function signUp() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                alert("Please enter both username and password");
+                return;
+            }
+            
+            // Check password requirements (simplified for demo)
+            const hasUpper = /[A-Z]/.test(password);
+            const hasLower = /[a-z]/.test(password);
+            const hasNumber = /\d/.test(password);
+            const hasSymbol = /[!@#$%^&*()_\[\]]/.test(password);
+            const isLongEnough = password.length >= 6;
+            
+            if (!hasUpper || !hasLower || !hasNumber || !hasSymbol || !isLongEnough) {
+                alert("Password doesn't meet requirements. See rules below.");
+                return;
+            }
+            
+            // Check if user already exists
+            const userExists = usersDatabase.some(user => user.username === username);
+            if (userExists) {
+                alert("Username already exists. Please choose another.");
+                return;
+            }
+            
+            // In real app, we would hash the password with bcrypt
+            // For demo, we'll simulate it
+            const mockHash = `$2b$10$mockhash${username}${password.length}`;
+            usersDatabase.push({ username, password: mockHash });
+            
+            recipeFilter.log(`User "${username}" signed up successfully`);
+            document.getElementById('current-user').textContent = username;
+            document.getElementById('login-status').textContent = "Signed up and logged in";
+            document.getElementById('login-status').className = "alert alert-success";
+        }
+        
+        function authenticate() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                alert("Please enter both username and password");
+                return;
+            }
+            
+            // Simulate authentication
+            const user = usersDatabase.find(user => user.username === username);
+            
+            if (user) {
+                // In real app, we would use bcrypt.checkpw()
+                // For demo, we'll accept any password for existing users
+                recipeFilter.log(`User "${username}" authenticated successfully`);
+                document.getElementById('current-user').textContent = username;
+                document.getElementById('login-status').textContent = "Logged in successfully";
+                document.getElementById('login-status').className = "alert alert-success";
+            } else {
+                recipeFilter.log(`Authentication failed for user "${username}"`);
+                document.getElementById('login-status').textContent = "Invalid username or password";
+                document.getElementById('login-status').className = "alert alert-error";
+            }
+        }
+        
+        function logout() {
+            recipeFilter.log("User logged out");
+            document.getElementById('current-user').textContent = "Guest";
+            document.getElementById('login-status').textContent = "You are not logged in";
+            document.getElementById('login-status').className = "";
+        }
+        
+        // Recipe functions
+        function findRecipes() {
+            const difficulty = document.getElementById('find-difficulty').value;
+            const diet = document.getElementById('find-diet').value;
+            
+            recipeFilter.log(`find_recipe() called with difficulty="${difficulty}", diet="${diet}"`);
+            
+            const results = find_recipe(difficulty, diet);
+            const resultsDiv = document.getElementById('find-results');
+            
+            if (results.length > 0) {
+                resultsDiv.innerHTML = `<div class="alert alert-success"><strong>Found ${results.length} matching recipes:</strong></div>`;
+                results.forEach(recipeName => {
+                    const recipeItem = document.createElement('div');
+                    recipeItem.className = 'recipe-item';
+                    recipeItem.innerHTML = `
+                        <div class="recipe-name">${recipeName}</div>
+                        <div class="recipe-details">
+                            <span>Difficulty: <strong>${difficulty}</strong></span>
+                            <span>Diet: <strong>${diet}</strong></span>
+                        </div>
+                    `;
+                    resultsDiv.appendChild(recipeItem);
+                });
+            } else {
+                resultsDiv.innerHTML = `<div class="alert alert-error"><strong>No recipes found matching your criteria.</strong></div>`;
+            }
+        }
+        
+        function find_recipe(difficulty, diet) {
+            // Simulate the Python find_recipe function
+            const recipes = open_recipes();
+            const recipes_available = [];
+            
+            for (let i = 0; i < recipes.length; i++) {
+                if (recipes[i].difficulty === difficulty) {
+                    if (diet === "none") {
+                        recipes_available.push(recipes[i].name);
+                    } else {
+                        let diet_restriction = false;
+                        for (let j = 0; j < recipes[i].restrictions.length; j++) {
+                            if (recipes[i].restrictions[j] === diet) {
+                                diet_restriction = true;
+                                break;
+                            }
+                        }
+                        if (diet_restriction) {
+                            recipes_available.push(recipes[i].name);
+                        }
+                    }
+                }
+            }
+            
+            return recipes_available;
+        }
+        
+        function open_recipes() {
+            // Simulate reading from CSV file
+            return [...recipesDatabase];
+        }
+        
+        function addRecipe() {
+            const name = document.getElementById('recipe-name').value.trim();
+            const difficulty = document.getElementById('recipe-difficulty').value;
+            const checkboxes = document.querySelectorAll('#restrictions-checkboxes input[type="checkbox"]:checked');
+            const restrictions = Array.from(checkboxes).map(cb => cb.value);
+            
+            if (!name) {
+                alert("Please enter a recipe name");
+                return;
+            }
+            
+            if (restrictions.length === 0) {
+                restrictions.push("none");
+            }
+            
+            recipesDatabase.push({ name, difficulty, restrictions });
+            recipeFilter.log(`Added recipe: "${name}" (${difficulty}) with restrictions: ${restrictions.join(', ')}`);
+            
+            // Clear form
+            document.getElementById('recipe-name').value = '';
+            checkboxes.forEach(cb => cb.checked = false);
+            
+            // Show success message
+            document.getElementById('add-tab').innerHTML += `
+                <div class="alert alert-success">
+                    Recipe "${name}" added successfully!
+                </div>
+            `;
+            
+            // Reload recipes list
+            loadRecipes();
+        }
+        
+        // UI helper functions
+        function switchTab(tabName) {
+            // Update tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.toLowerCase().includes(tabName)) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Initialize specific tab content if needed
+            if (tabName === 'recipes') {
+                loadRecipes();
+            } else if (tabName === 'add') {
+                initializeAddRecipeTab();
+            }
+        }
+        
+        function loadRecipes() {
+            const recipesDiv = document.getElementById('recipes-list');
+            recipesDiv.innerHTML = '';
+            
+            recipesDatabase.forEach(recipe => {
+                const recipeDiv = document.createElement('div');
+                recipeDiv.className = 'recipe-item';
+                
+                let statusClass = 'status-easy';
+                if (recipe.difficulty === 'mild') statusClass = 'status-mild';
+                if (recipe.difficulty === 'challenging') statusClass = 'status-challenging';
+                
+                const restrictionsHtml = recipe.restrictions.map(r => 
+                    `<span class="ingredient-tag">${r}</span>`
+                ).join(' ');
+                
+                recipeDiv.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="recipe-name">${recipe.name}</div>
+                        <span class="status ${statusClass}">${recipe.difficulty}</span>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <strong>Dietary Restrictions:</strong> ${restrictionsHtml}
+                    </div>
+                `;
+                recipesDiv.appendChild(recipeDiv);
+            });
+        }
+        
+        function initializeAddRecipeTab() {
+            const checkboxesDiv = document.getElementById('restrictions-checkboxes');
+            checkboxesDiv.innerHTML = '';
+            
+            dietary_restrictions.forEach(restriction => {
+                const label = document.createElement('label');
+                label.style.display = 'block';
+                label.innerHTML = `
+                    <input type="checkbox" value="${restriction}">
+                    ${restriction}
+                `;
+                checkboxesDiv.appendChild(label);
+            });
+        }
+        
+        function updateIngredientList() {
+            const listDiv = document.getElementById('ingredients-list');
+            listDiv.innerHTML = '';
+            
+            recipeFilter.ingredients.forEach(ingredient => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'list-item';
+                itemDiv.innerHTML = `
+                    <span>${ingredient}</span>
+                    <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8em;" 
+                            onclick="removeIngredient('${ingredient}')">
+                        Remove
+                    </button>
+                `;
+                listDiv.appendChild(itemDiv);
+            });
+        }
+        
+        function updateDietList() {
+            const listDiv = document.getElementById('diet-list');
+            listDiv.innerHTML = '';
+            
+            recipeFilter.diet.forEach(restriction => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'list-item';
+                itemDiv.innerHTML = `
+                    <span>${restriction}</span>
+                    <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8em;" 
+                            onclick="removeDietRestriction('${restriction}')">
+                        Remove
+                    </button>
+                `;
+                listDiv.appendChild(itemDiv);
+            });
+        }
+        
+        function addIngredient() {
+            const input = document.getElementById('ingredient-input');
+            const ingredient = input.value.trim();
+            
+            if (ingredient) {
+                recipeFilter.addIngredient(ingredient);
+                input.value = '';
+            }
+        }
+        
+        function removeIngredient(ingredient) {
+            recipeFilter.removeIngredient(ingredient);
+        }
+        
+        function addDiet() {
+            const input = document.getElementById('diet-input');
+            const restriction = input.value.trim();
+            
+            if (restriction) {
+                recipeFilter.addDiet(restriction);
+                input.value = '';
+            }
+        }
+        
+        function removeDietRestriction(restriction) {
+            recipeFilter.removeDiet(restriction);
+        }
+        
+        function printFilters() {
+            recipeFilter.printFilters();
+        }
+        
+        function returnVariables() {
+            recipeFilter.returnVariables();
+        }
+        
+        function resetFilter() {
+            recipeFilter = new FindRecipeFilter("easy", ["apples"], ["none"]);
+            recipeFilter.updateDisplay();
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = "System log cleared.\n";
+        }
+        
+        function runDemo() {
+            recipeFilter.log("Starting demo sequence...");
+            
+            // Demo sequence
+            setTimeout(() => {
+                recipeFilter.changeDifficulty("mild");
+            }, 1000);
+            
+            setTimeout(() => {
+                recipeFilter.addIngredient("flour");
+            }, 2000);
+            
+            setTimeout(() => {
+                recipeFilter.addIngredient("sugar");
+            }, 3000);
+            
+            setTimeout(() => {
+                recipeFilter.addDiet("vegetarian");
+            }, 4000);
+            
+            setTimeout(() => {
+                recipeFilter.printFilters();
+            }, 5000);
+            
+            setTimeout(() => {
+                recipeFilter.log("Demo sequence completed!");
+            }, 6000);
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            recipeFilter.updateDisplay();
+            loadRecipes();
+            initializeAddRecipeTab();
+            recipeFilter.output(recipeFilter.toString());
+        });
+    </script>

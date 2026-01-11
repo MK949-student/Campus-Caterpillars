@@ -1,0 +1,294 @@
+FINAL
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        select, .checkbox-group {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .checkbox-group {
+            background-color: white;
+            min-height: 100px;
+        }
+        
+        .checkbox-item {
+            margin: 10px 0;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .checkbox-item:last-child {
+            border-bottom: none;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .results h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .recipe-item {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: white;
+            border-radius: 3px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .no-results {
+            color: #e74c3c;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ðŸ³ Recipe Finder</h1>
+        
+        <div class="form-group">
+            <label for="difficulty">Select Difficulty Level:</label>
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="mild">Mild</option>
+                <option value="challenging">Challenging</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Select Dietary Restrictions (select all that apply):</label>
+            <div class="checkbox-group" id="dietGroup">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="none" name="diet" value="none">
+                    <label for="none">None (no restrictions)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="vegan" name="diet" value="vegan">
+                    <label for="vegan">Vegan</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="vegetarian" name="diet" value="vegetarian">
+                    <label for="vegetarian">Vegetarian</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="pescatarian" name="diet" value="pescatarian">
+                    <label for="pescatarian">Pescatarian</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="lactose" name="diet" value="lactose intolerant">
+                    <label for="lactose">Lactose Intolerant</label>
+                </div>
+            </div>
+        </div>
+        
+        <button onclick="findRecipes()">Find Recipes</button>
+        
+        <div class="results" id="results">
+            <h2>Available Recipes:</h2>
+            <div id="recipeList"></div>
+        </div>
+    </div>
+
+    <script>
+        // Recipe database
+        const recipes = [
+            ['Smoothie', 'easy', ['lactose intolerant']],
+            ['Salad', 'easy', ['none']],
+            ['Baked Salmon', 'mild', ['vegan', 'vegetarian']],
+            ['Beef Wellington', 'challenging', ['pescatarian', 'vegan', 'vegetarian']],
+            ['Buttered Chicken', 'mild', ['pescatarian', 'vegetarian', 'vegan']],
+            ['Lentil Soup', 'mild', ['none']]
+        ];
+        
+        // Function to find recipes based on difficulty and dietary restrictions
+        function findRecipes() {
+            // Get selected difficulty
+            const difficulty = document.getElementById('difficulty').value;
+            
+            // Get selected dietary restrictions
+            const dietCheckboxes = document.querySelectorAll('input[name="diet"]:checked');
+            const diet = Array.from(dietCheckboxes).map(cb => cb.value);
+            
+            // If no diet selected, treat as "none"
+            if (diet.length === 0) {
+                diet.push('none');
+            }
+            
+            // Find matching recipes
+            const recipesAvailable = [];
+            
+            for (let i = 0; i < recipes.length; i++) {
+                // Check if difficulty matches
+                if (recipes[i][1] === difficulty) {
+                    // If user has no dietary restrictions ("none"), include all matching difficulty recipes
+                    if (diet[0] === "none") {
+                        recipesAvailable.push(recipes[i][0]);
+                    } else {
+                        // Check if recipe has any dietary restrictions that conflict with user's diet
+                        let hasConflict = false;
+                        for (let recipeDiet of recipes[i][2]) {
+                            for (let userDiet of diet) {
+                                if (recipeDiet === userDiet) {
+                                    hasConflict = true;
+                                    break;
+                                }
+                            }
+                            if (hasConflict) break;
+                        }
+                        
+                        // Only add the recipe if it has NO conflicting dietary restrictions
+                        if (!hasConflict) {
+                            recipesAvailable.push(recipes[i][0]);
+                        }
+                    }
+                }
+            }
+            
+            // Display results
+            displayResults(recipesAvailable, difficulty, diet);
+        }
+        
+        // Function to display results
+        function displayResults(recipesAvailable, difficulty, diet) {
+            const resultsDiv = document.getElementById('results');
+            const recipeListDiv = document.getElementById('recipeList');
+            
+            // Clear previous results
+            recipeListDiv.innerHTML = '';
+            
+            // Update results section
+            resultsDiv.style.display = 'block';
+            
+            // Display selected filters
+            let dietText = diet.join(', ');
+            if (diet.length === 1 && diet[0] === 'none') {
+                dietText = 'No restrictions';
+            }
+            
+            recipeListDiv.innerHTML = `<p><strong>Difficulty:</strong> ${difficulty.charAt(0).toUpperCase() + difficulty.slice(1)}<br>
+                                      <strong>Dietary Restrictions:</strong> ${dietText}</p><hr>`;
+            
+            // Display available recipes
+            if (recipesAvailable.length > 0) {
+                recipesAvailable.forEach(recipe => {
+                    const recipeDiv = document.createElement('div');
+                    recipeDiv.className = 'recipe-item';
+                    recipeDiv.textContent = recipe;
+                    recipeListDiv.appendChild(recipeDiv);
+                });
+                
+                // Add count
+                const countDiv = document.createElement('p');
+                countDiv.innerHTML = `<strong>Found ${recipesAvailable.length} recipe(s)</strong>`;
+                recipeListDiv.appendChild(countDiv);
+            } else {
+                const noResultsDiv = document.createElement('div');
+                noResultsDiv.className = 'no-results';
+                noResultsDiv.textContent = 'No recipes found matching your criteria. Try different options.';
+                recipeListDiv.appendChild(noResultsDiv);
+            }
+            
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Add functionality to ensure "none" checkbox is exclusive
+        document.addEventListener('DOMContentLoaded', function() {
+            const noneCheckbox = document.getElementById('none');
+            const otherCheckboxes = document.querySelectorAll('input[name="diet"]:not([value="none"])');
+            
+            // When "none" is checked, uncheck all others
+            noneCheckbox.addEventListener('change', function() {
+                if (this.checked) {
+                    otherCheckboxes.forEach(cb => {
+                        cb.checked = false;
+                        cb.disabled = true;
+                    });
+                } else {
+                    otherCheckboxes.forEach(cb => {
+                        cb.disabled = false;
+                    });
+                }
+            });
+            
+            // When any other checkbox is checked, uncheck "none"
+            otherCheckboxes.forEach(cb => {
+                cb.addEventListener('change', function() {
+                    if (this.checked) {
+                        noneCheckbox.checked = false;
+                        noneCheckbox.disabled = true;
+                    } else {
+                        // If no other checkboxes are checked, enable "none"
+                        const anyChecked = Array.from(otherCheckboxes).some(c => c.checked);
+                        if (!anyChecked) {
+                            noneCheckbox.disabled = false;
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
